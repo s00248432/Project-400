@@ -1,0 +1,12 @@
+
+### Create a journey
+POST http://localhost:3000/api/journeys
+Content-Type: application/json
+
+{
+  "startLocation": "Sligo",
+  "destination": "Dublin",
+  "departureDate": "2026-11-21",
+  "departureTime": "09:00",
+  "availableSeats": 3
+}
