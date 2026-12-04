@@ -6,6 +6,7 @@ import { Journey } from '../models/journey.model.js';
 export const createJourney = async (req: Request, res: Response) => {
   try {
     const {
+      driverName,
       startLocation,
       destination,
       departureDate,
@@ -15,6 +16,7 @@ export const createJourney = async (req: Request, res: Response) => {
 
     // Validate required fields
     if (
+      !driverName ||
       !startLocation ||
       !destination ||
       !departureDate ||
@@ -36,6 +38,7 @@ export const createJourney = async (req: Request, res: Response) => {
     }
 
     const newJourney: Journey = {
+      driverName: driverName.trim(),
       startLocation: startLocation.trim(),
       destination: destination.trim(),
       departureDate,
