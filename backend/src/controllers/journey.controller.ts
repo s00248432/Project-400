@@ -67,3 +67,28 @@ export const createJourney = async (req: Request, res: Response) => {
     });
   }
 };
+export const getJourneys = async (req: Request, res: Response) => {
+  try {
+    const database = getDatabase();
+
+    const journeys = await database
+      .collection<Journey>('journeys')
+      .find({})
+      .sort({ departureDate: 1, departureTime: 1 })
+      .toArray();
+
+    return res.status(200).json({
+      success: true,
+      count: journeys.length,
+      journeys
+    });
+
+  } catch (error) {
+    console.error('Error fetching journeys:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to fetch journeys'
+    });
+  }
+};
