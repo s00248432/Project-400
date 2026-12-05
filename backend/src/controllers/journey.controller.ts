@@ -1,4 +1,3 @@
-
 import { Request, Response } from 'express';
 import { getDatabase } from '../config/db.js';
 import { Journey } from '../models/journey.model.js';
@@ -6,6 +5,7 @@ import { Journey } from '../models/journey.model.js';
 export const createJourney = async (req: Request, res: Response) => {
   try {
     const {
+      driverId,
       driverName,
       startLocation,
       destination,
@@ -38,6 +38,7 @@ export const createJourney = async (req: Request, res: Response) => {
     }
 
     const newJourney: Journey = {
+      driverId: driverId || 'driver-demo-001',
       driverName: driverName.trim(),
       startLocation: startLocation.trim(),
       destination: destination.trim(),
@@ -70,6 +71,7 @@ export const createJourney = async (req: Request, res: Response) => {
     });
   }
 };
+
 export const getJourneys = async (req: Request, res: Response) => {
   try {
     const database = getDatabase();

@@ -4,11 +4,17 @@ POST http://localhost:3000/api/journeys
 Content-Type: application/json
 
 {
+  "driverId": "driver-demo-001",
+  "driverName": "Emmanuel",
   "startLocation": "Sligo",
   "destination": "Dublin",
-  "departureDate": "2026-11-21",
-  "departureTime": "09:00",
+  "departureDate": "2026-12-12",
+  "departureTime": "09:30",
   "availableSeats": 3
 }
 ### Search journeys
 GET http://localhost:3000/api/journeys?startLocation=Sligo&destination=Dublin
+
+
+### Search journeys
+GET http://localhost:3000/api/journeys?
