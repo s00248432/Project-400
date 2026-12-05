@@ -74,9 +74,34 @@ export const getJourneys = async (req: Request, res: Response) => {
   try {
     const database = getDatabase();
 
+    const { startLocation, destination, departureDate } = req.query;
+
+    const filter: any = {};
+
+    // Search by starting location (case-insensitive)
+    if (typeof startLocation === 'string' && startLocation.trim()) {
+      filter.startLocation = {
+        $regex: escapeRegex(startLocation.trim()),
+        $options: 'i'
+      };
+    }
+
+    // Search by destination (case-insensitive)
+    if (typeof destination === 'string' && destination.trim()) {
+      filter.destination = {
+        $regex: escapeRegex(destination.trim()),
+        $options: 'i'
+      };
+    }
+
+    // Search by departure date
+    if (typeof departureDate === 'string' && departureDate.trim()) {
+      filter.departureDate = departureDate.trim();
+    }
+
     const journeys = await database
       .collection<Journey>('journeys')
-      .find({})
+      .find(filter)
       .sort({ departureDate: 1, departureTime: 1 })
       .toArray();
 
@@ -95,3 +120,8 @@ export const getJourneys = async (req: Request, res: Response) => {
     });
   }
 };
+
+// Escape special regex characters entered by users
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}

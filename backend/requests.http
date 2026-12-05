@@ -10,3 +10,5 @@ Content-Type: application/json
   "departureTime": "09:00",
   "availableSeats": 3
 }
+### Search journeys
+GET http://localhost:3000/api/journeys?startLocation=Sligo&destination=Dublin
