@@ -4,7 +4,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { connectToDatabase } from './config/db.js';
 import journeyRoutes from './routes/journey.routes.js';
-
+import bookingRoutes from './routes/booking.routes.js';
 dotenv.config();
 
 const app = express();
@@ -14,6 +14,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/journeys', journeyRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 app.get('/', (req, res) => {
   res.send('Project 400 API is running!');

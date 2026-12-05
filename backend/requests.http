@@ -18,3 +18,14 @@ GET http://localhost:3000/api/journeys?startLocation=Sligo&destination=Dublin
 
 ### Search journeys
 GET http://localhost:3000/api/journeys?
+
+### Create a booking request
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+
+{
+  "journeyId": "6b1491787a01578290e66adf",
+  "passengerId": "passenger-demo-001",
+  "passengerName": "John",
+  "seatsRequested": 1
+}
