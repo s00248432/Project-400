@@ -1,94 +1,240 @@
-<div class="container">
-  <h1>Post a Journey</h1>
-  <p>Share your journey and offer available seats to passengers.</p>
 
-  <form #journeyForm="ngForm" (ngSubmit)="onSubmit(journeyForm)" novalidate>
+<div class="page">
 
-    <div class="form-group">
-      <label for="driverName">Driver Name *</label>
-      <input type="text" id="driverName" name="driverName" [(ngModel)]="journey.driverName" #driverName="ngModel"
-        placeholder="Enter your full name" minlength="2" maxlength="100" pattern=".*\S.*" required />
+  <!-- Navigation -->
+  <header class="navbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">R</span>
+      <span>Ride<span class="brand-highlight">Together</span></span>
+    </a>
 
-      @if (driverName.invalid && driverName.touched) {
-      <small class="error">
-        Please enter a valid driver name.
-      </small>
-      }
-    </div>
+    <nav>
+      <a href="#" class="nav-link">Home</a>
+      <a href="#post-journey" class="nav-link active">Offer a lift</a>
+    </nav>
 
-    <!-- Starting Location -->
-    <div class="form-group">
-      <label for="startLocation">Starting Location *</label>
-      <input type="text" id="startLocation" name="startLocation" [(ngModel)]="journey.startLocation"
-        #startLocation="ngModel" placeholder="e.g. Sligo" minlength="2" maxlength="100" pattern=".*\S.*" required />
+    <span class="nav-tag">Travel together. Save together.</span>
+  </header>
 
-      @if (startLocation.invalid && startLocation.touched) {
-      <small class="error">
-        Please enter a valid starting location.
-      </small>
-      }
-    </div>
+  <!-- Hero section -->
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
 
-    <!-- Destination -->
-    <div class="form-group">
-      <label for="destination">Destination *</label>
-      <input type="text" id="destination" name="destination" [(ngModel)]="journey.destination" #destination="ngModel"
-        placeholder="e.g. Dublin" minlength="2" maxlength="100" pattern=".*\S.*" required />
+        <h1>Going somewhere?<br />
+          <span>Share the journey.</span>
+        </h1>
 
-      @if (destination.invalid && destination.touched) {
-      <small class="error">
-        Please enter a valid destination.
-      </small>
-      }
-    </div>
+        <p>
+          Have empty seats in your car? Share your journey,
+          meet fellow travellers and split the travel costs.
+        </p>
 
-    <!-- Departure Date -->
-    <div class="form-group">
-      <label for="departureDate">Departure Date *</label>
-      <input type="date" id="departureDate" name="departureDate" [(ngModel)]="journey.departureDate"
-        #departureDate="ngModel" [min]="today" required />
+        <div class="hero-benefits">
+          <span>✓ Share travel costs</span>
+          <span>✓ Meet fellow travellers</span>
+          <span>✓ Make journeys easier</span>
+        </div>
+      </div>
 
-      @if (departureDate.invalid && departureDate.touched) {
-      <small class="error">
-        Please select a valid departure date. Past dates are not allowed.
-      </small>
-      }
-    </div>
+      <div class="hero-decoration">
+        <div class="decoration-circle"></div>
+        <div class="car-icon">🚗</div>
+        <div class="decoration-label">
+          <strong>Better journeys</strong>
+          <span>Start together</span>
+        </div>
+      </div>
+    </section>
 
-    <!-- Departure Time -->
-    <div class="form-group">
-      <label for="departureTime">Departure Time *</label>
-      <input type="time" id="departureTime" name="departureTime" [(ngModel)]="journey.departureTime"
-        #departureTime="ngModel" required />
+    <!-- Journey form -->
+    <section class="form-section" id="post-journey">
 
-      @if (departureTime.invalid && departureTime.touched) {
-      <small class="error">
-        Please select a departure time.
-      </small>
-      }
-    </div>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DRIVER SECTION</span>
+          <h2>Offer a journey</h2>
+          <p>Tell us about your trip and let passengers join you.</p>
+        </div>
 
-    <!-- Available Seats -->
-    <div class="form-group">
-      <label for="availableSeats">Available Passenger Seats *</label>
-      <input type="number" id="availableSeats" name="availableSeats" [(ngModel)]="journey.availableSeats"
-        #availableSeats="ngModel" min="1" max="7" step="1" required />
+        <span class="required-note">* Required fields</span>
+      </div>
 
-      @if (availableSeats.invalid && availableSeats.touched) {
-      <small class="error">
-        Available seats must be a whole number between 1 and 7.
-      </small>
-      }
-    </div>
+      <form #journeyForm="ngForm"
+            (ngSubmit)="onSubmit(journeyForm)"
+            novalidate>
 
-    <!-- General Message -->
-    @if (message) {
-    <p class="form-message">{{ message }}</p>
-    }
+        <!-- Driver details -->
+        <div class="form-divider">
+          <span class="step-number">01</span>
+          <div>
+            <h3>Driver information</h3>
+            <p>Who is offering this lift?</p>
+          </div>
+        </div>
 
-    <button type="submit" [disabled]="isSubmitting">
-      {{ isSubmitting ? 'Saving...' : 'Save Journey' }}
-    </button>
+        <div class="form-group">
+          <label for="driverName">Driver name <span>*</span></label>
+          <input
+            type="text"
+            id="driverName"
+            name="driverName"
+            [(ngModel)]="journey.driverName"
+            #driverName="ngModel"
+            placeholder="Enter your full name"
+            minlength="2"
+            maxlength="100"
+            pattern=".*\S.*"
+            required
+          />
 
-  </form>
+          @if (driverName.invalid && driverName.touched) {
+            <small class="error">Please enter a valid driver name.</small>
+          }
+        </div>
+
+        <!-- Route details -->
+        <div class="form-divider">
+          <span class="step-number">02</span>
+          <div>
+            <h3>Journey details</h3>
+            <p>Where are you travelling?</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="startLocation">Starting location <span>*</span></label>
+            <input
+              type="text"
+              id="startLocation"
+              name="startLocation"
+              [(ngModel)]="journey.startLocation"
+              #startLocation="ngModel"
+              placeholder="e.g. Sligo"
+              minlength="2"
+              maxlength="100"
+              pattern=".*\S.*"
+              required
+            />
+
+            @if (startLocation.invalid && startLocation.touched) {
+              <small class="error">Enter a valid starting location.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="destination">Destination <span>*</span></label>
+            <input
+              type="text"
+              id="destination"
+              name="destination"
+              [(ngModel)]="journey.destination"
+              #destination="ngModel"
+              placeholder="e.g. Dublin"
+              minlength="2"
+              maxlength="100"
+              pattern=".*\S.*"
+              required
+            />
+
+            @if (destination.invalid && destination.touched) {
+              <small class="error">Enter a valid destination.</small>
+            }
+          </div>
+        </div>
+
+        <!-- Travel schedule -->
+        <div class="form-divider">
+          <span class="step-number">03</span>
+          <div>
+            <h3>Travel schedule</h3>
+            <p>When are you planning to leave?</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="departureDate">Departure date <span>*</span></label>
+            <input
+              type="date"
+              id="departureDate"
+              name="departureDate"
+              [(ngModel)]="journey.departureDate"
+              #departureDate="ngModel"
+              [min]="today"
+              required
+            />
+
+            @if (departureDate.invalid && departureDate.touched) {
+              <small class="error">Please select a valid future date.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="departureTime">Departure time <span>*</span></label>
+            <input
+              type="time"
+              id="departureTime"
+              name="departureTime"
+              [(ngModel)]="journey.departureTime"
+              #departureTime="ngModel"
+              required
+            />
+
+            @if (departureTime.invalid && departureTime.touched) {
+              <small class="error">Please select a departure time.</small>
+            }
+          </div>
+        </div>
+
+        <!-- Seats -->
+        <div class="form-group seats-group">
+          <label for="availableSeats">Available passenger seats <span>*</span></label>
+          <input
+            type="number"
+            id="availableSeats"
+            name="availableSeats"
+            [(ngModel)]="journey.availableSeats"
+            #availableSeats="ngModel"
+            min="1"
+            max="7"
+            step="1"
+            required
+          />
+          <small class="field-hint">You can offer between 1 and 7 passenger seats.</small>
+
+          @if (availableSeats.invalid && availableSeats.touched) {
+            <small class="error">Enter a whole number between 1 and 7.</small>
+          }
+        </div>
+
+        <!-- Feedback -->
+        @if (message) {
+          <div class="form-message"
+               [class.success]="message.includes('successfully')">
+            {{ message }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <button type="submit" class="submit-button" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Saving your journey...' : 'Publish my journey →' }}
+        </button>
+
+        <p class="form-footer">
+          By publishing, you confirm that the journey details provided are accurate.
+        </p>
+
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>RideTogether</span>
+    <span>Share the road. Share the journey.</span>
+  </footer>
+
 </div>
