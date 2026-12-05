@@ -29,3 +29,6 @@ Content-Type: application/json
   "passengerName": "John",
   "seatsRequested": 1
 }
+
+### Get booking requests for a journey
+GET http://localhost:3000/api/bookings/6b1491787a01578290e66adf
