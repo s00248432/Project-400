@@ -1,0 +1,173 @@
+
+<div class="page">
+
+  <header class="navbar">
+    <a class="brand" routerLink="/find-journey">
+      <span class="brand-icon">R</span>
+      <span>Ride<span class="brand-highlight">Together</span></span>
+    </a>
+
+    <nav>
+      <a routerLink="/find-journey" class="nav-link active">Find a lift</a>
+      <a routerLink="/offer-journey" class="nav-link">Offer a lift</a>
+    </nav>
+
+    <span class="nav-tag">Travel together. Save together.</span>
+  </header>
+
+  <main class="main-content">
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">YOUR NEXT JOURNEY STARTS HERE</span>
+        <h1>Going somewhere?<br>
+          <span>Find your lift.</span>
+        </h1>
+        <p>
+          Find people travelling your way, share the journey
+          and split the travel costs.
+        </p>
+        <div class="hero-benefits">
+          <span>✓ Save on travel costs</span>
+          <span>✓ Find available seats</span>
+          <span>✓ Travel together</span>
+        </div>
+      </div>
+      <div class="hero-car">🚗</div>
+    </section>
+
+    <section class="search-section">
+
+      <div class="section-heading">
+        <span class="eyebrow">PASSENGER SECTION</span>
+        <h2>Find a journey</h2>
+        <p>Where would you like to go?</p>
+      </div>
+
+      <form (ngSubmit)="onSearch()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="startLocation">Leaving from *</label>
+            <input
+              type="text"
+              id="startLocation"
+              name="startLocation"
+              [(ngModel)]="search.startLocation"
+              placeholder="e.g. Sligo"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="destination">Going to *</label>
+            <input
+              type="text"
+              id="destination"
+              name="destination"
+              [(ngModel)]="search.destination"
+              placeholder="e.g. Dublin"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="departureDate">Departure date (optional)</label>
+            <input
+              type="date"
+              id="departureDate"
+              name="departureDate"
+              [(ngModel)]="search.departureDate"
+              [min]="today"
+            />
+          </div>
+
+        </div>
+
+        @if (message && !hasSearched) {
+          <p class="message error">{{ message }}</p>
+        }
+
+        <div class="button-group">
+          <button type="submit" [disabled]="isSearching">
+            {{ isSearching ? 'Searching...' : 'Search journeys →' }}
+          </button>
+
+          <button type="button" class="clear-button" (click)="clearSearch()">
+            Clear
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    @if (hasSearched) {
+
+      <section class="results-section">
+
+        <div class="results-heading">
+          <div>
+            <span class="eyebrow">AVAILABLE RIDES</span>
+            <h2>Journey results</h2>
+          </div>
+
+          <span class="result-count">
+            {{ journeys.length }} found
+          </span>
+        </div>
+
+        @if (isSearching) {
+          <p class="message">Finding available journeys...</p>
+        }
+
+        @if (!isSearching && journeys.length === 0) {
+          <p class="message">{{ message }}</p>
+        }
+
+        @for (journey of journeys; track journey._id) {
+          <article class="journey-card">
+
+            <div class="driver-info">
+              <div class="driver-avatar">👤</div>
+              <div>
+                <strong>{{ journey.driverName || 'Driver' }}</strong>
+                <small>Journey offered</small>
+              </div>
+            </div>
+
+            <div class="journey-route">
+              <div>
+                <strong>{{ journey.startLocation }}</strong>
+                <small>Starting location</small>
+              </div>
+
+              <span class="route-arrow">→</span>
+
+              <div>
+                <strong>{{ journey.destination }}</strong>
+                <small>Destination</small>
+              </div>
+            </div>
+
+            <div class="journey-details">
+              <span>📅 {{ journey.departureDate }}</span>
+              <span>🕒 {{ journey.departureTime }}</span>
+              <span>💺 {{ journey.availableSeats }} seats</span>
+            </div>
+
+          </article>
+        }
+
+      </section>
+
+    }
+
+  </main>
+
+  <footer class="footer">
+    <span>RideTogether</span>
+    <span>Share the road. Share the journey.</span>
+  </footer>
+
+</div>

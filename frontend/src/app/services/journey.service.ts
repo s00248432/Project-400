@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Journey } from '../../models/journey.model';
+import { Journey } from '../models/journey.model';
 
 @Injectable({
   providedIn: 'root'
@@ -21,4 +21,29 @@ export class JourneyService {
   getJourneys(): Observable<any> {
     return this.http.get(this.apiUrl);
   }
+
+  searchJourneys(
+  startLocation: string,
+  destination: string,
+  departureDate?: string
+): Observable<{
+  success: boolean;
+  count: number;
+  journeys: Journey[];
+}> {
+
+  let params = new HttpParams()
+    .set('startLocation', startLocation)
+    .set('destination', destination);
+
+  if (departureDate) {
+    params = params.set('departureDate', departureDate);
+  }
+
+  return this.http.get<{
+    success: boolean;
+    count: number;
+    journeys: Journey[];
+  }>(this.apiUrl, { params });
+}
 }
