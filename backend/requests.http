@@ -5,7 +5,7 @@ Content-Type: application/json
 
 {
   "driverId": "driver-demo-001",
-  "driverName": "Emmanuel",
+  "driverName": "nuel",
   "startLocation": "Sligo",
   "destination": "Dublin",
   "departureDate": "2026-12-12",
@@ -17,7 +17,7 @@ GET http://localhost:3000/api/journeys?startLocation=Sligo&destination=Dublin
 
 
 ### Search journeys
-GET http://localhost:3000/api/journeys?
+GET http://localhost:3000/api/journeys
 
 ### Create a booking request
 POST http://localhost:3000/api/bookings
@@ -30,5 +30,22 @@ Content-Type: application/json
   "seatsRequested": 1
 }
 
+
+### Create a test booking
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+
+{
+  "journeyId": "6b1491787a01578290e66adf",
+  "passengerId": "passenger-demo-003",
+  "passengerName": "Michael",
+  "seatsRequested": 1
+}
 ### Get booking requests for a journey
-GET http://localhost:3000/api/bookings/6b1491787a01578290e66adf
+GET http://localhost:3000/api/bookings
+
+### Accept a booking request
+PATCH http://localhost:3000/api/bookings/6b14a884fa4ce6abe9852ec7/accept
+
+### Reject a booking request
+PATCH http://localhost:3000/api/bookings/6b14a6744328ac87156143fb/cancel

@@ -30,3 +30,10 @@ export function getDatabase(): Db {
 
   return database;
 }
+export function getMongoClient(): MongoClient {
+  if (!client) {
+    throw new Error('MongoDB client has not been connected');
+  }
+
+  return client;
+}
